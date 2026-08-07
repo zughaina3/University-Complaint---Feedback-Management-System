@@ -125,11 +125,6 @@ University-Complaint-Management-System/
 
 ---
 
-# 🎥 Demonstration
-
-A demonstration video showcasing the complete workflow of the application is available in the repository or through the provided project link.
-
----
 
 # 🚀 Installation
 
