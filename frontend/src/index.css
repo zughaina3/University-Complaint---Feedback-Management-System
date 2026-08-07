@@ -1,0 +1,123 @@
+:root {
+    /* 🌸 Floral Enterprise Palette */
+
+    /* Primary Colors */
+    --primary-color: #D81B60;
+    /* Deep Rose - Professional & Strong */
+    --primary-hover: #AD1457;
+    /* Darker Rose */
+    --primary-light: #FCE4EC;
+    /* Very Light Pink Background */
+
+    /* Secondary / Accents */
+    --secondary-color: #F8BBD0;
+    /* Blush Pink */
+    --accent-gold: #D4AF37;
+    /* Rose Gold/Champagne for subtle highlights */
+
+    /* Backgrounds */
+    --bg-main: #FFFBFC;
+    /* "Floral White" - Warm, high-end paper feel */
+    --bg-surface: #FFFFFF;
+    /* Pure White */
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    /* Frosted Glass */
+
+    /* Text */
+    --text-primary: #2D2D2D;
+    /* Charcoal - Softer than black */
+    --text-secondary: #6D5D62;
+    /* Rose Gray */
+    --text-light: #FFFFFF;
+
+    /* Status Colors - Nature Inspired */
+    --status-pending: #9575CD;
+    /* Lavender (Pending) */
+    --status-progress: #26A69A;
+    /* Ocean Teal (In Progress) */
+    --status-resolved: #4CAF50;
+    /* Sage Green (Resolved) */
+    --status-rejected: #FF7043;
+    /* Burnt Coral (Rejected) */
+
+    /* UI Elements */
+    --border-color: #E0E0E0;
+    --border-focus: #D81B60;
+
+    /* Spacing & Radii */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+
+    /* Shadows - Soft & colored */
+    --shadow-sm: 0 2px 8px rgba(216, 27, 96, 0.05);
+    --shadow-md: 0 8px 24px rgba(216, 27, 96, 0.08);
+    --shadow-lg: 0 16px 32px rgba(216, 27, 96, 0.12);
+    --shadow-hover: 0 12px 28px rgba(216, 27, 96, 0.15);
+
+    /* Transitions */
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(248, 187, 208, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(149, 117, 205, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+input,
+button,
+select,
+textarea {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* Global Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #C2185B 100%);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.25);
+    letter-spacing: 0.02em;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(216, 27, 96, 0.35);
+    background: linear-gradient(135deg, #E91E63 0%, #C2185B 100%);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}

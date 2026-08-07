@@ -1,0 +1,334 @@
+/* Global Admin Layout */
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+/* 🌸 Hero Header */
+.admin-result-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 40px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-container h1::before {
+    content: '📊';
+    font-size: 28px;
+}
+
+/* 📊 Stats Grid - The "Rose Garden" */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 56px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Decorative Background Elements */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.stat-total::after {
+    background: var(--primary-color);
+}
+
+.stat-pending::after {
+    background: #9C27B0;
+}
+
+.stat-progress::after {
+    background: #009688;
+}
+
+.stat-resolved::after {
+    background: #4CAF50;
+}
+
+.stat-card h3 {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    z-index: 1;
+}
+
+.stat-number {
+    font-size: 56px;
+    font-weight: 200;
+    /* Elegant thin font */
+    line-height: 1;
+    z-index: 1;
+    letter-spacing: -0.03em;
+}
+
+.stat-total .stat-number {
+    color: var(--primary-color);
+}
+
+.stat-pending .stat-number {
+    color: #8E24AA;
+}
+
+.stat-progress .stat-number {
+    color: #00897B;
+}
+
+.stat-resolved .stat-number {
+    color: #2E7D32;
+}
+
+
+/* 📋 Complaints Table - "Clean Sheet" */
+.complaints-section {
+    background: var(--white);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.complaints-section h2 {
+    padding: 32px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 2px solid #FCE4EC;
+    /* Light Rose Border */
+    margin: 0;
+    background: #FFFBFD;
+    /* Floral White */
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.complaints-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.complaints-table th {
+    background: #FCE4EC;
+    /* Very Light Pink Header */
+    color: var(--text-secondary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 24px;
+}
+
+.complaints-table th:first-child {
+    padding-left: 32px;
+}
+
+.complaints-table th:last-child {
+    padding-right: 32px;
+}
+
+.complaints-table td {
+    padding: 24px;
+    border-bottom: 1px solid #F5F5F5;
+    color: var(--text-primary);
+    font-size: 15px;
+    vertical-align: middle;
+    transition: background 0.2s;
+}
+
+.complaints-table td:first-child {
+    padding-left: 32px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.complaints-table td:last-child {
+    padding-right: 32px;
+}
+
+.complaints-table tr:hover td {
+    background-color: #FFF0F5;
+    /* Lavender Blush Hover */
+}
+
+.complaints-table tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 🛠️ Action Buttons */
+.btn-manage {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-manage:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background: var(--white);
+    box-shadow: 0 4px 10px rgba(216, 27, 96, 0.1);
+}
+
+/* Feedback Button Variant */
+.btn-manage.view-feedback {
+    border-color: var(--status-resolved);
+    color: var(--status-resolved);
+    margin-left: 8px;
+}
+
+.btn-manage.view-feedback:hover {
+    background: var(--status-resolved);
+    color: white;
+}
+
+
+/* 🌸 Modals */
+.modal-overlay {
+    background: rgba(45, 45, 45, 0.4);
+    /* Darker blur */
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    border-radius: 32px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+    padding: 40px;
+    max-width: 600px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.modal-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.modal-section {
+    background: #FAFAFA;
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.modal-section h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+}
+
+.modal-btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.modal-btn-group button {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: white;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-btn-group button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Feedback specific styling */
+.rating-stars {
+    font-size: 32px;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, #FFC107, #FF9800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 16px;
+    display: block;
+    text-align: center;
+}
+
+.btn-close {
+    background: var(--text-primary);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 15px;
+    transition: opacity 0.2s;
+    margin-top: 12px;
+}
+
+.btn-close:hover {
+    opacity: 0.9;
+}
